@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080914">
+  <title>Demon Easiest — Geometry Dash</title>
+  <meta name="description" content="Una lista comunitaria de los Easy Demons más accesibles de Geometry Dash.">
+  <style>
+    :root{color-scheme:dark;--bg:#080914;--panel:#111426;--muted:#a5abc5;--cyan:#48f5ff;--pink:#ff4bd8;--purple:#9b72ff}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#252052 0,transparent 38%),radial-gradient(ellipse at 90% 25%,#123348 0,transparent 32%),var(--bg);color:#f6f7ff;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Arial,sans-serif}
+    .wrap{width:min(1060px,92%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:25px 0}.brand{font-weight:950;letter-spacing:1.5px;font-size:18px}.brand span{color:var(--cyan);text-shadow:0 0 18px #48f5ff88}.tag{border:1px solid #48f5ff66;color:var(--cyan);padding:7px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:1px}
+    header{text-align:center;padding:65px 0 48px}h1{font-size:clamp(42px,8vw,76px);line-height:.98;margin:0;font-weight:1000;letter-spacing:-3px;text-shadow:0 0 28px #9b72ff55}h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 24px #48f5ff88}.sub{color:var(--muted);font-size:16px;max-width:560px;margin:22px auto 0;line-height:1.6}
+    .bar{display:flex;gap:12px;max-width:680px;margin:0 auto 28px}.search{flex:1;min-width:0;background:#111426;border:1px solid #343955;border-radius:14px;padding:15px 17px;color:white;font-size:15px;outline:none}.search:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #48f5ff1c}.filter{background:#111426;color:#fff;border:1px solid #343955;border-radius:14px;padding:0 14px;font-weight:700}
+    .sectionhead{display:flex;justify-content:space-between;align-items:center;margin:25px 0 14px}.sectionhead h2{font-size:17px;margin:0;letter-spacing:.5px}.count{color:var(--muted);font-size:12px}
+    .empty{border:1px solid #333957;background:linear-gradient(145deg,#14182cdd,#101322dd);border-radius:22px;padding:42px 20px;text-align:center;box-shadow:0 0 40px #9b72ff12}.cube{font-size:42px;filter:drop-shadow(0 0 12px #48f5ff88)}.empty h3{margin:14px 0 8px;font-size:22px}.empty p{margin:0 auto;color:var(--muted);max-width:440px;line-height:1.6;font-size:14px}
+    .note{margin:18px 0 60px;color:#858ba8;font-size:12px;text-align:center;line-height:1.6}.footer{border-top:1px solid #272b42;padding:22px 0 30px;color:#777f9e;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.glow{color:var(--pink)}
+    @media(max-width:520px){header{padding:48px 0 35px}.bar{flex-direction:column}.filter{padding:13px}.top{padding:18px 0}.empty{padding:34px 18px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top"><div class="brand"><span>◆</span> DEMON EASIEST</div><div class="tag">GEOMETRY DASH</div></nav>
+    <header>
+      <h1>THE EASIEST<br><em>DEMONS.</em></h1>
+      <p class="sub">Descubre niveles Demon accesibles, encuentra tu próximo reto y demuestra que ningún porcentaje es imposible. 🎮</p>
+    </header>
+    <main>
+      <div class="bar">
+        <input id="search" class="search" type="search" placeholder="Buscar nivel o creador..." aria-label="Buscar nivel o creador">
+        <select id="difficulty" class="filter" aria-label="Filtrar dificultad"><option value="all">Todos los Easy Demons</option><option value="easy">Easy Demon</option></select>
+      </div>
+      <div class="sectionhead"><h2>🏆 RANKING DE EASY DEMONS</h2><span class="count" id="count">0 niveles</span></div>
+      <section id="levels" class="empty" aria-live="polite">
+        <div class="cube">◇</div>
+        <h3>El ranking está cargando...</h3>
+        <p>Pronto aparecerán aquí los niveles verificados.</p>
+      </section>
+      <p class="note">Los niveles se añadirán cuando su nombre, creador, ID y dificultad estén comprobados. Sin niveles inventados. ✦</p>
+    </main>
+    <footer class="footer"><span>© 2027 <b class="glow">DEMON EASIEST</b></span><span>Hecho para la comunidad de Geometry Dash</span></footer>
+  </div>
+  <script>
+    // Añade niveles verificados a esta lista cuando tengas sus datos confirmados.
+    const levels = [];
+    const search = document.getElementById('search');
+    const difficulty = document.getElementById('difficulty');
+    const panel = document.getElementById('levels');
+    const count = document.getElementById('count');
+    function render(){
+      const q = search.value.trim().toLowerCase();
+      const shown = levels.filter(level => (level.name+' '+level.creator+' '+level.id).toLowerCase().includes(q));
+      count.textContent = shown.length + (shown.length === 1 ? ' nivel' : ' niveles');
+      if(!shown.length){
+        panel.className='empty';
+        panel.innerHTML='<div class="cube">◇</div><h3>¡El ranking está por comenzar!</h3><p>Aún no hay niveles verificados. Estamos preparando una lista de Easy Demons reales, sin datos inventados.</p>';
+        return;
+      }
+      panel.className='';
+      panel.style.display='grid';panel.style.gap='12px';
+      panel.innerHTML=shown.map((l,i)=>'<article style="background:#111426;border:1px solid #343955;border-radius:16px;padding:18px;display:flex;justify-content:space-between;gap:14px;align-items:center"><div><small style="color:#48f5ff;font-weight:800">#'+(i+1)+' · EASY DEMON</small><h3 style="margin:5px 0">'+escapeHtml(l.name)+'</h3><small style="color:#a5abc5">Creador: '+escapeHtml(l.creator)+' · ID: '+escapeHtml(l.id)+'</small></div><b style="color:#ff4bd8">◆</b></article>').join('');
+    }
+    function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    search.addEventListener('input',render);difficulty.addEventListener('change',render);render();
+  </script>
+</body>
+</html>
